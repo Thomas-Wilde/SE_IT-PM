@@ -4,6 +4,7 @@ import generator as g
 import io
 from typing import List
 
+
 ##--------------------------------------------------------------------------##
 def check_type(file: io.StringIO, type: str) -> bool:
     log.msgl("check filetype: ")
@@ -61,11 +62,11 @@ def main():
     palette = []
     file = open("data.dat", "r")
 
-    if check_type(file, "indeximage") == False:
+    if not check_type(file, "indeximage"):
         return
-    if load_size(file, size) == False:
+    if not load_size(file, size):
         return
-    if load_palette(file, palette) == False:
+    if not load_palette(file, palette):
         return
     log.msg("generate and save image")
     g.generate_image(size, palette, file)
